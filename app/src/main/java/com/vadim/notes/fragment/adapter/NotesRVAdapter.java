@@ -58,6 +58,8 @@ public class NotesRVAdapter extends RecyclerView.Adapter<NotesRVAdapter.NoteView
         bg.setCornerRadius(16f);
         bg.setColor(tag.getColor());
         holder.tvTag.setBackground(bg);
+        holder.viewStripe.setBackgroundColor(tag.getColor());
+        bg.setCornerRadius(24f);
 
         holder.itemView.setOnClickListener(v -> listener.onNoteClick(note));
         holder.btnDelete.setOnClickListener(v -> listener.onNoteDelete(note));
@@ -72,6 +74,8 @@ public class NotesRVAdapter extends RecyclerView.Adapter<NotesRVAdapter.NoteView
         TextView tvTitle, tvContent, tvTag, tvDate;
         ImageButton btnDelete;
 
+        View viewStripe;
+
         NoteViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvNoteTitle);
@@ -79,6 +83,7 @@ public class NotesRVAdapter extends RecyclerView.Adapter<NotesRVAdapter.NoteView
             tvTag = itemView.findViewById(R.id.tvNoteTag);
             tvDate = itemView.findViewById(R.id.tvNoteDate);
             btnDelete = itemView.findViewById(R.id.btnDeleteNote);
+            viewStripe = itemView.findViewById(R.id.viewTagStripe);
         }
     }
 }

@@ -157,12 +157,12 @@ public class NoteFragment extends Fragment {
 
         if (editable) {
             btnAction.setText("Save");
-            etTitle.setBackground(defaultTitleBg);
-            etContent.setBackground(defaultContentBg);
+            etTitle.setElevation(6f);
+            etContent.setElevation(6f);
         } else {
             btnAction.setText("Edit");
-            etTitle.setBackgroundColor(Color.TRANSPARENT);
-            etContent.setBackgroundColor(Color.TRANSPARENT);
+            etTitle.setElevation(2f);
+            etContent.setElevation(2f);
         }
     }
 

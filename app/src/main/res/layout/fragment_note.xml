@@ -4,41 +4,56 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_screen"
     android:padding="16dp">
 
+    <!-- Плашка дати -->
     <TextView
         android:id="@+id/tvDate"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#757575"
-        android:textSize="13sp"
-        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_search_pill"
+        android:elevation="1dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp"
+        android:textColor="@color/primary_accent"
+        android:textSize="12sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Плашка заголовка -->
     <EditText
         android:id="@+id/etTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_input_card"
+        android:elevation="2dp"
         android:hint="Заголовок нотатки"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/black"
         android:inputType="textCapSentences"
-        app:layout_constraintTop_toBottomOf="@id/tvDate"
+        android:padding="14dp"
+        android:textColor="@color/text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvDate" />
 
+    <!-- Плашка вибору категорії -->
     <RadioGroup
         android:id="@+id/rgTags"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_input_card"
+        android:elevation="2dp"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/etTitle"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/etTitle">
 
         <RadioButton
             android:id="@+id/rbBusiness"
@@ -63,41 +78,49 @@
             android:text="Важливе" />
     </RadioGroup>
 
+    <!-- Плашка тексту нотатки -->
     <EditText
         android:id="@+id/etContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_input_card"
+        android:elevation="2dp"
         android:gravity="top|start"
-        android:hint="Текст нотатки..."
-        android:textSize="16sp"
-        android:textColor="@android:color/black"
+        android:hint="Введіть текст нотатки..."
         android:inputType="textMultiLine|textCapSentences"
-        app:layout_constraintTop_toBottomOf="@id/rgTags"
+        android:lineSpacingExtra="4dp"
+        android:padding="14dp"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/rgTags" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginEnd="8dp"
         android:text="Назад"
+        app:cornerRadius="14dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnAction" />
+        app:layout_constraintEnd_toStartOf="@id/btnAction"
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAction"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginStart="8dp"
+        android:backgroundTint="@color/primary_accent"
         android:text="Edit"
+        app:cornerRadius="14dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btnBack"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnBack" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
